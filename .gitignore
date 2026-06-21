@@ -1,0 +1,39 @@
+# Large files and data
+audio_files/
+processed_data_v2/
+logs/
+Alex Harmozi Books/*.pdf
+
+# Python environments
+whisper_env/
+diarization_env/
+
+# Large binaries
+ffmpeg.exe
+
+# Temporary and cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Quarantine directory (contains old files)
+_QUARANTINE/
+
+# Temporary files
+temp/
+*.tmp
+*.temp

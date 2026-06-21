@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(where:*)",
+      "Bash(dir:*)",
+      "Bash(powershell:*)",
+      "Bash(wmic product get:*)",
+      "Bash(wmic product:*)",
+      "Bash(cmd /c 'rmdir /s /q \"\"C:\\\\Program Files\\\\Cheat Engine 7.5\"\"')",
+      "Bash(cmd /c 'rmdir /s /q \"\"C:\\\\Program Files (x86)\\\\EasyAntiCheat_EOS\"\"')",
+      "Bash(cmd /c:*)",
+      "Read(E:\\/**)",
+      "Bash(E:/HarmoziGPT/whisper_env/Scripts/activate)",
+      "Bash(set TEMP=E:/HarmoziGPT/temp)",
+      "Bash(set TMP=E:/HarmoziGPT/temp)",
+      "Bash(mkdir:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(winget install:*)",
+      "Bash(set PATH=%PATH%)",
+      "Bash(\"E:\\HarmoziGPT\")",
+      "Bash(export PATH=\"$PATH:/e/HarmoziGPT\")",
+      "Bash(ffmpeg:*)",
+      "Bash(nvidia-smi:*)",
+      "Bash(source:*)",
+      "Bash(wmic:*)",
+      "Bash(tasklist:*)",
+      "Read(\\/**)",
+      "Bash(./run_parallel_processing_enhanced.bat)",
+      "Bash(E:/HarmoziGPT/ffmpeg.exe -version)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

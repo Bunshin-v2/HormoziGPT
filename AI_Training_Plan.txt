@@ -1,0 +1,240 @@
+ALEX HORMOZI AI MODEL TRAINING PLAN
+================================================================================
+Created: 2025-08-31
+Purpose: Build AI model trained on Alex Hormozi's complete content library
+================================================================================
+
+PHASE 1: DATA COLLECTION (COMPLETED)
+------------------------------------
+✓ Books (4 PDFs) - 206,218 words extracted
+  - $100M OFFERS: 45,090 words
+  - 100M Leads: 67,439 words  
+  - 100M Lost Chapters: 51,627 words
+  - 100M Money Models: 42,062 words
+  
+✓ YouTube Audio (444 files) - 8.7 GB downloaded
+  - All videos from Alex Hormozi's channel
+  - Ready for transcription with Whisper
+
+PHASE 2: TRANSCRIPTION & PROCESSING (NEXT)
+------------------------------------------
+Components Needed:
+
+1. WHISPER TRANSCRIPTION ENGINE
+   Why: Convert 444 audio files to text with timestamps
+   What: OpenAI Whisper model (base or small)
+   Output: Word-level timestamps for precise alignment
+
+2. SPEAKER DIARIZATION SYSTEM
+   Why: Differentiate between Alex and audience members
+   What: pyannote-audio for voice-based speaker identification
+   Method: 
+   - Pre-trained speaker diarization pipeline
+   - Identifies unique speakers by voice characteristics
+   - Handles overlapping speech and multiple speakers
+   - 95%+ accuracy vs 90% with pattern matching
+   Fallback: Pattern matching for quick testing only
+
+3. CONTENT CATEGORIZATION ENGINE
+   Why: Structure data for optimal RAG retrieval and fine-tuning
+   Categories:
+   - Monologue (Alex teaching)
+   - Q&A Question (audience asking)
+   - Q&A Answer (Alex responding)
+   - Discussion (back-and-forth)
+   Method: Hybrid approach (93% accuracy, fast & cheap)
+   - Rule-based for 90% of cases
+   - LLM for ambiguous 10%
+
+4. SEMANTIC CHUNKING SYSTEM
+   Why: Create optimal retrieval units for RAG
+   Strategy:
+   - 500-word chunks with 50-word overlap
+   - Preserve complete thoughts/concepts
+   - Maintain speaker boundaries
+   - Include temporal metadata
+
+5. Q&A PAIR EXTRACTION
+   Why: High-value training data for fine-tuning
+   What: Link questions with complete answers
+   Output: Structured Q&A pairs with context
+
+PHASE 3: DATA STRUCTURING
+-------------------------
+Required Formats:
+
+1. RAG DATABASE STRUCTURE
+   /processed_data_v2/
+   ├── books/
+   │   ├── clean/           (206k words ready)
+   │   └── chunks/          (semantic chunks)
+   ├── transcripts/
+   │   ├── raw/             (full transcripts)
+   │   ├── chunks/          (RAG-optimized)
+   │   └── qa_pairs/        (extracted Q&As)
+   └── metadata/
+       ├── index.json       (master index)
+       └── embeddings/      (vector store)
+
+2. FINE-TUNING DATASETS
+   Format: JSONL with conversation pairs
+   Structure:
+   {
+     "messages": [
+       {"role": "user", "content": "question"},
+       {"role": "assistant", "content": "alex_answer"}
+     ],
+     "metadata": {
+       "source": "video_id",
+       "timestamp": "00:15:30",
+       "category": "business_strategy"
+     }
+   }
+
+3. METADATA TRACKING
+   Per Video:
+   - Title, duration, date
+   - Word count, speaker distribution
+   - Category breakdown
+   - Q&A pair count
+   
+   Global:
+   - Total words: ~2-3 million expected
+   - Total Q&A pairs: ~5,000-10,000 expected
+   - Topic distribution
+   - Vocabulary analysis
+
+PHASE 4: RAG SYSTEM ARCHITECTURE
+--------------------------------
+Components:
+
+1. VECTOR DATABASE
+   Why: Enable semantic search across all content
+   Options: 
+   - Pinecone (cloud, scalable)
+   - Weaviate (self-hosted)
+   - ChromaDB (local, simple)
+   Choice: ChromaDB for development, Pinecone for production
+
+2. EMBEDDING MODEL
+   Why: Convert text to vectors for similarity search
+   Options:
+   - OpenAI text-embedding-3-small (cheap, good)
+   - Sentence-transformers (free, local)
+   Choice: OpenAI for quality, local for cost
+
+3. RETRIEVAL PIPELINE
+   Steps:
+   1. Query embedding
+   2. Vector similarity search
+   3. Reranking with cross-encoder
+   4. Context assembly
+   5. Response generation
+
+4. HYBRID SEARCH
+   Why: Combine semantic + keyword search
+   Components:
+   - Vector search (concepts)
+   - BM25 (exact phrases)
+   - Metadata filters (date, category)
+
+PHASE 5: FINE-TUNING PREPARATION
+--------------------------------
+Data Requirements:
+
+1. CONVERSATION PAIRS (10,000+ ideal)
+   - Q&A from videos
+   - Book examples reformatted
+   - Synthetic variations
+
+2. INSTRUCTION DATASETS
+   Template:
+   - "Explain [concept] like Alex Hormozi"
+   - "What would Alex say about [situation]"
+   - "Give business advice for [problem]"
+
+3. STYLE TRANSFER DATA
+   Extract:
+   - Unique phrases ("let me tell you")
+   - Analogies and examples
+   - Numerical frameworks ($100M, 10x)
+   - Energy and conviction patterns
+
+PHASE 6: MODEL SELECTION & TRAINING
+-----------------------------------
+Options:
+
+1. FINE-TUNING EXISTING MODEL
+   Base: Llama 3.1 8B or Mistral 7B
+   Method: LoRA/QLoRA for efficiency
+   Compute: 1x A100 for 24 hours
+   Cost: ~$50-100
+
+2. RAG-ONLY APPROACH
+   Base: GPT-4 or Claude
+   Method: Retrieval-augmented generation
+   Pros: No training needed, always current
+   Cons: Higher inference cost
+
+3. HYBRID APPROACH (RECOMMENDED)
+   - Fine-tuned small model for style
+   - RAG for factual accuracy
+   - Best of both worlds
+
+IMPLEMENTATION TIMELINE
+----------------------
+Week 1: Transcription
+- Run Whisper on all 444 files
+- ~50 hours GPU time
+- Output: 2-3M words of transcript
+
+Week 2: Processing
+- Speaker diarization
+- Content categorization  
+- Q&A extraction
+- Semantic chunking
+
+Week 3: RAG Setup
+- Vector database creation
+- Embedding generation
+- Search pipeline building
+- Testing and optimization
+
+Week 4: Fine-tuning
+- Dataset preparation
+- Model training
+- Evaluation
+- Deployment
+
+COST ESTIMATE
+------------
+Transcription: $20-30 (GPU time)
+Embeddings: $50-100 (OpenAI API)
+Fine-tuning: $50-100 (GPU rental)
+Total: $120-230
+
+QUALITY METRICS
+--------------
+Target Accuracy:
+- Transcription: 95%+ WER
+- Speaker diarization: 95%+ (with pyannote)
+- Content categorization: 93%+
+- RAG retrieval: 85%+ relevance
+- Style matching: 80%+ human eval
+
+SUCCESS CRITERIA
+---------------
+1. Can answer questions using Alex's frameworks
+2. Maintains his communication style
+3. Cites specific examples from content
+4. Provides actionable business advice
+5. Sounds authentically like Alex Hormozi
+
+NEXT IMMEDIATE STEPS
+-------------------
+1. Create transcription script with hybrid categorization
+2. Test on 5-10 sample files first
+3. Optimize pipeline based on results
+4. Run full transcription batch
+5. Build RAG system with transcripts + books
+6. Evaluate quality before fine-tuning decision
